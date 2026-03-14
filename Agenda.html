@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Contactos</title>
+</head>
+<body>
+    <h2>Agenda de Contactos :)</h2>
+    <h3>Andrea-Practica</h3>
+    <label for = "nombre">Agregar Nombre  </label>
+    <input id = "nombre" type = "text"><br>
+
+    <br><label for = "direccion">Agregar direccion</label>
+    <input type = "text" id = "direccion"><br>
+
+    <br><label for = "telefono">Agregar Número de telefono</label>
+    <input type = "number" id = "telefono"><br>
+
+    <br><label for = "correo">Agregar Correo</label>
+    <input type = "text" id = "correo"><br>
+
+    <br><label for = "foto">Foto URL</label>
+    <input type = "text" id = "foto"><br>
+
+    <br><button onclick="agregarc()">Agregar Contacto</button><br>
+
+    <br><label for = "buscar">Buscar</label>
+    <input id = "buscar" type = "text">
+    <button onclick="buscarc()">Buscar Contacto</button>
+
+    <h3>Lista de Contactos</h3>
+    <ul id = "listac"></ul> 
+
+    <script>
+        let contactos = [];
+        function agregarc(){                                              
+            const nombre = document.getElementById("nombre").value.trim(); // .value = Obtiene el texto que el usuario escribio
+            const telefono = document.getElementById("telefono").value.trim();  // .trim() = elimina espacios en blanco 
+            const correo = document.getElementById("correo").value.trim();
+            const direccion = document.getElementById("direccion").value.trim();
+            const foto = document.getElementById("foto").value.trim();
+
+            let contacto = { // este es el objeto literal 
+                nombre: nombre, // el primer "nombre" es la propiedad del objeto 
+                direccion: direccion, // y el segundo "nombre" es la variable que obtuvimos de input
+                telefono: telefono, // basicamente lo que escriba el usuario
+                correo: correo,
+                foto: foto
+            };
+
+            contactos.push(contacto); // meter el objeto dentro del arreglo (let contactos)
+            localStorage.setItem("agenda", JSON.stringify(contactos));
+            // localStorage: Sirve para guardar datos aunque se recargue la página
+            // JSON.stringify(contactos): Convierte el arreglo a texto 
+            mostrarContactos();
+
+            // limpia los inputs 
+            document.getElementById("nombre").value = "";
+            document.getElementById("direccion").value = "";
+            document.getElementById("telefono").value = "";
+            document.getElementById("correo").value = "";
+            document.getElementById("foto").value = "";
+        }
+
+        function mostrarContactos() { // esta funcion muestra los contactos en la pag
+            const lista = document.getElementById("listac");
+
+            let html = ""; // esta es una varible vacia y es para ir construyendo la lista 
+
+            contactos.forEach((contacto, indice) => { // foreach sirve para acomodar un arreglo 
+                // +- agrega algo a lo que ya existe
+                html += `
+                <li> 
+                    <b>${contacto.nombre}</b><br> 
+                    Direccion: ${contacto.direccion}<br>
+                    Telefono: ${contacto.telefono}<br>
+                    Correo: ${contacto.correo}<br>
+                    <img src="${contacto.foto}"><br>
+
+            <button onclick="editarc(${indice})">Editar</button><br> 
+            <button onclick="borrarc(${indice})">Eliminar</button><br>
+            </li>
+            <br>
+            `;
+            // ${indice} Envía la posición del contacto.
+            // Esto sirve para mostrar el dato del objeto ${ }: sirve para meter variables dentro de texto 
+        });
+
+            lista.innerHTML = html; // aquí se inserta todo el HTML en la página
+    }
+        function borrarc(indice) { // indice es posición del contacto dentro del arreglo.
+            contactos.splice(indice,1); //splice esta para elimiar elementos de un arreglo 
+            localStorage.setItem("agenda", JSON.stringify(contactos));
+            mostrarContactos();// esto vuelve a poner la lista eb pantalla 
+        }
+
+        function buscarc(){
+            const texto = document.getElementById("buscar").value.toLowerCase().trim();
+            const lista = document.getElementById("listac");
+
+            let html = ""; //se guardan los resultados 
+            contactos.forEach ((contacto) => { // revisa cada contacto que existe en el arreglo
+
+            if (contacto.nombre.toLowerCase().includes(texto)){
+                // toma el nombre del contacto
+                // pasa a minúsculas
+               // revisa si contiene el texto buscado
+                html += `
+                <li>
+                <b>${contacto.nombre}</b><br>
+                Direccion: ${contacto.direccion}<br>
+                Telefono: ${contacto.telefono}<br>
+                Correo: ${contacto.correo}<br>
+                <img src="${contacto.foto}"><br>
+            </li>
+            <br>
+            `;
+        }
+    });
+                 lista.innerHTML = html; // Esto pone los resultados
+}
+
+        function editarc(indice) {
+            const nuevoNombre = prompt("nuevo nombre:", contactos[indice].nombre);
+            //prompt abre la ventana para escribir algo 
+            // contactos[indice].nombre sirve para mostrar el nuevo nombre 
+            // contactos = arreglo
+            // [indice] = elegir el contacto
+            // .nombre = obtener su nombre
+            const nuevaDireccion = prompt("Nueva direccion:", contactos[indice].direccion);
+            const nuevoTelefono = prompt("Nuevo telefono:", contactos[indice].telefono);
+            const nuevoCorreo = prompt("Nuevo correo:", contactos[indice].correo);
+            const nuevaFoto = prompt("Nueva foto:", contactos[indice].foto);
+
+            //cambiamos los datos
+            contactos[indice].nombre = nuevoNombre;
+            contactos[indice].direccion = nuevaDireccion;
+            contactos[indice].telefono = nuevoTelefono;
+            contactos[indice].correo = nuevoCorreo;
+            contactos[indice].foto = nuevaFoto;
+
+            localStorage.setItem("agenda", JSON.stringify(contactos));
+            mostrarContactos();
+        }
+    </script>
+</body>
+</html>
