@@ -29,8 +29,12 @@
     <input id = "buscar" type = "text">
     <button onclick="buscarc()">Buscar Contacto</button>
 
+    <button onclick="limpiarAgenda()">Limpiar Agenda</button>
+
     <h3>Lista de Contactos</h3>
     <ul id = "listac"></ul> 
+
+    
 
     <script>
         let contactos = [];
@@ -143,6 +147,12 @@
             localStorage.setItem("agenda", JSON.stringify(contactos));
             mostrarContactos();
         }
+             function limpiarAgenda(){
+             contactos = [];
+             localStorage.removeItem("agenda");
+              mostrarContactos();
+        }
+
     </script>
 </body>
 </html>
