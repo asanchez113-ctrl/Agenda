@@ -34,10 +34,8 @@
     <h3>Lista de Contactos</h3>
     <ul id = "listac"></ul> 
 
-    
-
     <script>
-        let contactos = [];
+        let contactos = []; //vacio para guradar los datos 
         function agregarc(){                                              
             const nombre = document.getElementById("nombre").value.trim(); // .value = Obtiene el texto que el usuario escribio
             const telefono = document.getElementById("telefono").value.trim();  // .trim() = elimina espacios en blanco 
@@ -80,7 +78,7 @@
                     Direccion: ${contacto.direccion}<br>
                     Telefono: ${contacto.telefono}<br>
                     Correo: ${contacto.correo}<br>
-                    <img src="${contacto.foto}"><br>
+                    <img src="${contacto.foto}" width="80"><br>
 
             <button onclick="editarc(${indice})">Editar</button><br> 
             <button onclick="borrarc(${indice})">Eliminar</button><br>
@@ -92,7 +90,8 @@
         });
 
             lista.innerHTML = html; // aquí se inserta todo el HTML en la página
-    }
+        }
+    
         function borrarc(indice) { // indice es posición del contacto dentro del arreglo.
             contactos.splice(indice,1); //splice esta para elimiar elementos de un arreglo 
             localStorage.setItem("agenda", JSON.stringify(contactos));
@@ -116,7 +115,7 @@
                 Direccion: ${contacto.direccion}<br>
                 Telefono: ${contacto.telefono}<br>
                 Correo: ${contacto.correo}<br>
-                <img src="${contacto.foto}"><br>
+                <img src="${contacto.foto}><br>
             </li>
             <br>
             `;
